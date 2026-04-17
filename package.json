@@ -1,0 +1,69 @@
+{
+  "name": "first-mangement",
+  "version": "1.0.0",
+  "description": "Offline ERP for Kaya Marbles manufacturing operations",
+  "main": "backend/electron-main.js",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "node backend/server.js",
+    "dev:electron": "wait-on tcp:5173 && electron .",
+    "dev": "concurrently -k \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:electron\"",
+    "start": "node backend/server.js",
+    "desktop": "electron .",
+    "build:frontend": "npm --prefix frontend run build",
+    "one-go": "npm run build:frontend && cross-env ELECTRON_USE_DIST=1 electron .",
+    "package:win": "npm run build:frontend && electron-builder --win nsis"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "build": {
+    "appId": "com.kayamarbles.erp",
+    "productName": "Kaya Marbles ERP",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "backend/**/*",
+      "frontend/dist/**/*",
+      "database/**/*",
+      "reports/**/*",
+      "invoices/**/*",
+      "analytics/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "backend/electron-main.js"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kaya Marbles ERP"
+    }
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "cors": "^2.8.6",
+    "exceljs": "^4.4.0",
+    "express": "^5.2.1",
+    "pdfkit": "^0.18.0",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^41.2.1",
+    "electron-builder": "^26.8.1",
+    "wait-on": "^9.0.1"
+  }
+}

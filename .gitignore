@@ -1,0 +1,7 @@
+node_modules
+frontend/node_modules
+database/*.sqlite
+reports/*.xlsx
+invoices/*.pdf
+dist
+frontend/dist

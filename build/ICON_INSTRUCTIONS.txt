@@ -1,0 +1,13 @@
+Place your app icon file here as:
+
+build/icon.ico
+
+Recommended icon specs:
+- Format: .ico
+- Size: 256x256 (multi-size ICO preferred)
+- Name: icon.ico
+
+This icon will be used for:
+- Windows installer
+- Desktop shortcut
+- Start menu shortcut
