@@ -16,6 +16,9 @@ jobs:
     name: Dependency review
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    # Requires the repo's Dependency graph to be enabled in Settings →
+    # Code security. Non-blocking until enabled.
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/dependency-review-action@v4

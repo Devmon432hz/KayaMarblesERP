@@ -13,7 +13,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test backend/",
+    "test": "node --test backend/*.test.js",
     "dev:frontend": "npm --prefix frontend run dev",
     "dev:backend": "node backend/server.js",
     "dev:electron": "wait-on tcp:5173 && electron .",

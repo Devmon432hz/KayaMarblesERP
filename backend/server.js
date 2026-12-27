@@ -12,9 +12,9 @@ const app = express();
 
 initDatabase();
 
-const dataDirs = ["reports", "invoices", "analytics"];
-for (const dir of dataDirs) {
-  fs.mkdirSync(path.join(__dirname, "..", dir), { recursive: true });
+const dataRoot = process.env.KAYA_DATA_DIR || path.join(__dirname, "..");
+for (const dir of ["reports", "invoices", "analytics"]) {
+  fs.mkdirSync(path.join(dataRoot, dir), { recursive: true });
 }
 
 app.use(cors());
@@ -282,7 +282,7 @@ app.get("/api/reports/sales", authorize("reports"), (_, res) => {
   const rows = db.prepare("SELECT o.order_number, c.company_name, o.status, o.total_value FROM orders o JOIN customers c ON c.id=o.customer_id ORDER BY o.created_at DESC").all();
   rows.forEach((row) => sheet.addRow(row));
 
-  const reportDir = path.join(__dirname, "..", "reports");
+  const reportDir = path.join(dataRoot, "reports");
   fs.mkdirSync(reportDir, { recursive: true });
   const filePath = path.join(reportDir, `sales-report-${Date.now()}.xlsx`);
   workbook.xlsx.writeFile(filePath).then(() => res.json({ filePath }));
@@ -298,7 +298,7 @@ app.get("/api/reports/invoice/:invoiceId/pdf", authorize("reports"), (req, res) 
   `).get(req.params.invoiceId);
   if (!invoice) return res.status(404).json({ error: "Invoice not found" });
 
-  const invoiceDir = path.join(__dirname, "..", "invoices");
+  const invoiceDir = path.join(dataRoot, "invoices");
   fs.mkdirSync(invoiceDir, { recursive: true });
   const outPath = path.join(invoiceDir, `${invoice.invoice_number}.pdf`);
   const doc = new PDFDocument({ margin: 36 });

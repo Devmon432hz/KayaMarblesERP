@@ -12,9 +12,16 @@ function startBackend() {
   // like better-sqlite3 for Electron's ABI). In dev, use the system Node so
   // the locally installed native bindings keep working.
   const useElectronAsNode = app.isPackaged;
+  // Packaged apps cannot write inside app.asar — keep the database and
+  // generated reports under Electron's per-user data directory instead.
+  const dataDir = app.isPackaged ? app.getPath("userData") : null;
   backendProcess = spawn(useElectronAsNode ? process.execPath : "node", [path.join(__dirname, "server.js")], {
     stdio: "inherit",
-    env: useElectronAsNode ? { ...process.env, ELECTRON_RUN_AS_NODE: "1" } : process.env
+    env: {
+      ...process.env,
+      ...(useElectronAsNode ? { ELECTRON_RUN_AS_NODE: "1" } : {}),
+      ...(dataDir ? { KAYA_DATA_DIR: dataDir } : {})
+    }
   });
 }
 

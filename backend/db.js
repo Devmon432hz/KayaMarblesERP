@@ -2,7 +2,10 @@ const fs = require("fs");
 const path = require("path");
 const Database = require("better-sqlite3");
 
-const dbPath = process.env.KAYA_DB_PATH || path.join(__dirname, "..", "database", "kaya_marbles_erp.sqlite");
+const dbPath = process.env.KAYA_DB_PATH
+  || (process.env.KAYA_DATA_DIR
+    ? path.join(process.env.KAYA_DATA_DIR, "database", "kaya_marbles_erp.sqlite")
+    : path.join(__dirname, "..", "database", "kaya_marbles_erp.sqlite"));
 fs.mkdirSync(path.dirname(dbPath), { recursive: true });
 const db = new Database(dbPath);
 
