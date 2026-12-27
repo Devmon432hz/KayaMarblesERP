@@ -1,0 +1,72 @@
+name: Bug report
+description: Report something that isn't working as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. KayaMarblesERP is used in a
+        real production environment, so please **never include customer names,
+        phone numbers, GSTINs, invoice numbers, or database contents** in your
+        report.
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: e.g. Windows 11, macOS 15, Ubuntu 24.04
+      placeholder: Windows 11
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version / commit
+      description: Release version or git commit hash if running from source
+      placeholder: e.g. v1.0.0 or e5995f6
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps that reliably trigger the problem
+      placeholder: |
+        1. Open the Orders module
+        2. Click ...
+        3. See error ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include any error messages shown in the app or terminal.
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Affected module
+      options:
+        - Dashboard
+        - Orders
+        - Customers
+        - Suppliers
+        - Inventory
+        - Production
+        - Invoices / GST
+        - Expenses
+        - Analytics
+        - Reports
+        - Logs
+        - Settings / Roles
+        - Installation / Packaging
+        - Other
+    validations:
+      required: true

@@ -6,10 +6,16 @@ const PDFDocument = require("pdfkit");
 const ExcelJS = require("exceljs");
 const { db, initDatabase } = require("./db");
 
-const PORT = 3001;
+const PORT = Number(process.env.PORT) || 3001;
+const HOST = "127.0.0.1";
 const app = express();
 
 initDatabase();
+
+const dataDirs = ["reports", "invoices", "analytics"];
+for (const dir of dataDirs) {
+  fs.mkdirSync(path.join(__dirname, "..", dir), { recursive: true });
+}
 
 app.use(cors());
 app.use(express.json({ limit: "5mb" }));
@@ -276,7 +282,9 @@ app.get("/api/reports/sales", authorize("reports"), (_, res) => {
   const rows = db.prepare("SELECT o.order_number, c.company_name, o.status, o.total_value FROM orders o JOIN customers c ON c.id=o.customer_id ORDER BY o.created_at DESC").all();
   rows.forEach((row) => sheet.addRow(row));
 
-  const filePath = path.join(__dirname, "..", "reports", `sales-report-${Date.now()}.xlsx`);
+  const reportDir = path.join(__dirname, "..", "reports");
+  fs.mkdirSync(reportDir, { recursive: true });
+  const filePath = path.join(reportDir, `sales-report-${Date.now()}.xlsx`);
   workbook.xlsx.writeFile(filePath).then(() => res.json({ filePath }));
 });
 
@@ -290,7 +298,9 @@ app.get("/api/reports/invoice/:invoiceId/pdf", authorize("reports"), (req, res) 
   `).get(req.params.invoiceId);
   if (!invoice) return res.status(404).json({ error: "Invoice not found" });
 
-  const outPath = path.join(__dirname, "..", "invoices", `${invoice.invoice_number}.pdf`);
+  const invoiceDir = path.join(__dirname, "..", "invoices");
+  fs.mkdirSync(invoiceDir, { recursive: true });
+  const outPath = path.join(invoiceDir, `${invoice.invoice_number}.pdf`);
   const doc = new PDFDocument({ margin: 36 });
   doc.pipe(fs.createWriteStream(outPath));
   doc.rect(30, 30, 535, 80).stroke("#16407a");
@@ -328,7 +338,7 @@ app.get("/api/reports/invoice/:invoiceId/pdf", authorize("reports"), (req, res) 
 let serverInstance;
 function startServer(port = PORT) {
   if (serverInstance) return serverInstance;
-  serverInstance = app.listen(port, () => console.log(`Kaya Marbles ERP backend running at http://localhost:${port}`));
+  serverInstance = app.listen(port, HOST, () => console.log(`Kaya Marbles ERP backend running at http://${HOST}:${port}`));
   return serverInstance;
 }
 
