@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { List as VirtualList } from "react-window";
 
-const API = "http://localhost:3001/api";
+const API = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
 const navItems = ["Dashboard", "Orders", "Customers", "Suppliers", "Inventory", "Production", "Invoices", "Expenses", "Analytics", "Reports", "Logs", "Settings"];
 const roleMap = {
   Admin: navItems,

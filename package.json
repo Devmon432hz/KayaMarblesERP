@@ -1,9 +1,19 @@
 {
-  "name": "first-mangement",
+  "name": "kaya-marbles-erp",
   "version": "1.0.0",
-  "description": "Offline ERP for Kaya Marbles manufacturing operations",
+  "description": "Offline-first ERP for marble manufacturing and trading: inventory, production tracking, GST invoicing and business management",
   "main": "backend/electron-main.js",
+  "license": "MIT",
+  "author": "KayaMarblesERP contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Devmon432hz/KayaMarblesERP.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
+    "test": "node --test backend/*.test.js",
     "dev:frontend": "npm --prefix frontend run dev",
     "dev:backend": "node backend/server.js",
     "dev:electron": "wait-on tcp:5173 && electron .",
@@ -14,9 +24,16 @@
     "one-go": "npm run build:frontend && cross-env ELECTRON_USE_DIST=1 electron .",
     "package:win": "npm run build:frontend && electron-builder --win nsis"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "erp",
+    "marble",
+    "manufacturing",
+    "inventory",
+    "gst-invoicing",
+    "offline-first",
+    "electron",
+    "sqlite"
+  ],
   "type": "commonjs",
   "build": {
     "appId": "com.kayamarbles.erp",

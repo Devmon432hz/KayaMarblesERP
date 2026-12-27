@@ -1,7 +1,22 @@
 node_modules
 frontend/node_modules
-database/*.sqlite
-reports/*.xlsx
-invoices/*.pdf
-dist
 frontend/dist
+dist
+
+# Local SQLite database and runtime artifacts — never commit business data
+database/*.sqlite
+database/*.sqlite-shm
+database/*.sqlite-wal
+database/*.sqlite-journal
+reports/
+invoices/
+analytics/
+
+# Environment / secrets
+.env
+.env.local
+*.local
+
+# Logs
+*.log
+npm-debug.log*

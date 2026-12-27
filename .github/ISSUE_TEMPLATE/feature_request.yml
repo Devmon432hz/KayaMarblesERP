@@ -1,0 +1,63 @@
+name: Feature request
+description: Suggest an improvement or new capability
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the **business problem** first — KayaMarblesERP exists to
+        serve real marble manufacturing workflows, so requests grounded in
+        operational need are most useful.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What are you trying to do that the app doesn't support well today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How you imagine it working (screenshots/mockups welcome).
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Related module
+      options:
+        - Dashboard
+        - Orders
+        - Customers
+        - Suppliers
+        - Inventory
+        - Production
+        - Invoices / GST
+        - Expenses
+        - Analytics
+        - Reports
+        - Logs
+        - Settings / Roles
+        - New module
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: How important is this for your workflow?
+      options:
+        - Blocking daily work
+        - Significant inconvenience
+        - Nice to have
+        - Future consideration
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true

@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main, codex-oss-readiness]
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: Install, test, build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Windows matches the primary deployment target; ubuntu verifies
+        # portability of the backend and frontend build.
+        os: [windows-latest, ubuntu-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+
+      - name: Install backend dependencies
+        run: npm ci
+
+      - name: Install frontend dependencies
+        run: npm --prefix frontend ci
+
+      - name: Run backend tests
+        run: npm test
+
+      - name: Build frontend
+        run: npm run build:frontend
