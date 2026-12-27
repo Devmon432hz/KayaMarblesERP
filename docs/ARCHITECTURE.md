@@ -33,8 +33,11 @@ cloud component: all data lives in a local SQLite file on the user's machine.
 ### Database — `backend/db.js`
 
 - `better-sqlite3` (synchronous) with WAL journal mode.
-- DB path: `database/kaya_marbles_erp.sqlite`, overridable with
-  `KAYA_DB_PATH` (used by the test suite).
+- DB path: `database/kaya_marbles_erp.sqlite` in dev, overridable with
+  `KAYA_DB_PATH` (used by the test suite). In packaged builds the Electron
+  main process sets `KAYA_DATA_DIR` to the per-user data directory
+  (`%APPDATA%/kaya-marbles-erp` on Windows) because `app.asar` is read-only;
+  the database and `reports/`/`invoices/`/`analytics/` outputs live there.
 - `initDatabase()` creates 10 tables if missing and seeds default users and
   KPI targets:
 

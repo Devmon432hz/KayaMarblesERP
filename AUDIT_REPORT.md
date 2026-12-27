@@ -119,8 +119,8 @@ for the project itself is compatible.
 | `node backend/server.js` | OK — serves on :3001, auto-creates schema + seed rows |
 | API smoke test (health, dashboard, customer/order/invoice/expense CRUD, order search, role 403, invoice PDF, sales XLSX) | All passed |
 | `npm run build:frontend` (vite build) | OK — 576 modules, ~610 kB gzip total |
-| `npm run package:win` (electron-builder NSIS) | **Not run** — requires Windows installer toolchain; code path is standard electron-builder |
-| `npm run dev` / `one-go` | Not fully run (Electron GUI); scripts are consistent with code paths |
+| `npm run package:win` (electron-builder NSIS) | **Verified** — produced `dist/Kaya Marbles ERP Setup 1.0.0.exe`; the packaged app was launched and its backend confirmed serving on `127.0.0.1:3001` with data under `%APPDATA%/kaya-marbles-erp` |
+| `npm run dev` / `one-go` | **Verified** — `one-go` launches Electron with the built frontend; note: terminals inside Electron-based IDEs may leak `ELECTRON_RUN_AS_NODE=1` (unset it first) |
 | Tests | **None exist** — see Phase 5 deliverables |
 
 ## 6. Security findings
@@ -170,4 +170,5 @@ WAL files, and (b) the absence of authentication — both need owner decisions.
 8. **Pending owner action:** confirm WAL files never contained business data; decide on git-history rewrite before making repo public.
 9. **Pending owner action:** real GSTIN/business details for invoice PDFs (currently placeholder); real app icon is present (`build/icon.ico`).
 10. **Pending owner action:** screenshots of the running app for the README (not fabricated).
-11. **Pending:** `npm run package:win` verification on the owner's Windows machine.
+11. **Done:** `npm run package:win` verified — installer builds and the packaged app runs correctly (data stored in Electron `userData`, not inside `app.asar`).
+12. **Done:** genuine dashboard screenshot added to README (`docs/screenshots/dashboard.png`, synthetic data only).
