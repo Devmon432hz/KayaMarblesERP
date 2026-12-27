@@ -7,11 +7,14 @@ const useDistInDev = process.env.ELECTRON_USE_DIST === "1";
 let backendProcess = null;
 
 function startBackend() {
-  // ELECTRON_RUN_AS_NODE makes the Electron binary behave as plain Node.js,
-  // which works both in dev and inside a packaged installer.
-  backendProcess = spawn(process.execPath, [path.join(__dirname, "server.js")], {
+  // Packaged builds have no system Node.js: run the Electron binary itself as
+  // Node via ELECTRON_RUN_AS_NODE (electron-builder rebuilds native modules
+  // like better-sqlite3 for Electron's ABI). In dev, use the system Node so
+  // the locally installed native bindings keep working.
+  const useElectronAsNode = app.isPackaged;
+  backendProcess = spawn(useElectronAsNode ? process.execPath : "node", [path.join(__dirname, "server.js")], {
     stdio: "inherit",
-    env: { ...process.env, ELECTRON_RUN_AS_NODE: "1" }
+    env: useElectronAsNode ? { ...process.env, ELECTRON_RUN_AS_NODE: "1" } : process.env
   });
 }
 

@@ -67,8 +67,12 @@ See the [Roadmap](#roadmap).
 
 ## Screenshots
 
-> Screenshots of the running application will be added here.
-> (Placeholder — real, redacted screenshots to be contributed by the maintainer.)
+Dashboard view of the running application (sample data):
+
+![KayaMarblesERP dashboard](docs/screenshots/dashboard.png)
+
+> Captured from the real application on Windows. Business data shown is
+> synthetic test data only — no real customer or invoice records.
 
 ## Technology stack
 
@@ -151,6 +155,10 @@ Requires a `build/icon.ico` (already included).
 - `npm run build:frontend` — production frontend build into `frontend/dist`.
 - Backend port can be changed with `PORT` in `.env`; the frontend API base can
   be overridden at build time with `VITE_API_URL`.
+- If you launch the app from a terminal inside an Electron-based IDE
+  (VS Code, Windsurf, etc.), unset `ELECTRON_RUN_AS_NODE` first
+  (`unset ELECTRON_RUN_AS_NODE` / `$env:ELECTRON_RUN_AS_NODE=$null`) or the
+  Electron binary will start in plain Node mode and fail.
 
 Project layout and conventions are documented in
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Please read
